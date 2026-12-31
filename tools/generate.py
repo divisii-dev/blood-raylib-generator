@@ -226,6 +226,12 @@ class Generator:
 
     def map_type(self, raw, *, cstr=False, parameter=False):
         original = normalized(raw)
+
+        # Remove top-level const from by-value parameters.
+        # Preserve const on pointers and array parameters.
+        if parameter and "*" not in original and "[" not in original:
+            original = original.removeprefix("const ")
+
         name = self.resolve(original)
         # In C, a one-dimensional array parameter decays to a pointer.
         if parameter and re.fullmatch(r"[^\[\]]+\[[^\[\]]*\]", name):
