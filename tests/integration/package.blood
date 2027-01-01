@@ -1,0 +1,14 @@
+Package {
+    name: "raylib_tests"
+    version: "0.1.0"
+
+    deps: [
+        Dep {
+            name: "raylib"
+            source: .Path {
+                path: "../../dist"
+            }
+            allow_ffi: true
+        }
+    ]
+}

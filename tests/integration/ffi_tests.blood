@@ -1,0 +1,102 @@
+namespace raylib_tests
+
+test "scalar arguments and return values" {
+    provide { raylib.Raymath } {
+        assert raylib.Raymath.lerp(0.0, 100.0, 0.5) == 50.0
+        assert raylib.Raymath.lerp(0.0, 100.0, 0.0) == 0.0
+        assert raylib.Raymath.lerp(0.0, 100.0, 1.0) == 100.0
+    }
+}
+
+test "direct structure argument" {
+    provide { raylib.Raylib } {
+        let color = raylib.Color {
+            r: 18,
+            g: 52,
+            b: 86,
+            a: 120
+        }
+
+        assert raylib.Raylib.color_to_int(move color) == 305419896
+    }
+}
+
+test "direct structure return" {
+    provide { raylib.Raylib } {
+        let color = raylib.Raylib.get_color(305419896)
+
+        assert color.r == 18
+        assert color.g == 52
+        
+        assert color.b == 86
+        assert color.a == 120
+    }
+}
+
+test "bridged structure argument" {
+    provide { raylib.Raymath } {
+        let vector = raylib.Vector3 {
+            x: 3.0,
+            y: 4.0,
+            z: 0.0
+        }
+
+        assert raylib.Raymath.vector3_length(vector) == 5.0
+        assert raylib.Raymath.vector3_length_sqr(vector) == 25.0
+    }
+}
+
+test "bridged structure return" {
+    provide { raylib.Raymath } {
+        let a = raylib.Vector2 {
+            x: 2.0,
+            y: 3.0
+        }
+
+        let b = raylib.Vector2 {
+            x: 4.0,
+            y: 5.0
+        }
+
+        let result = raylib.Vector2 {
+            x: 0.0,
+            y: 0.0
+        }
+
+        raylib.Raymath.vector2_add(a, b, mut result)
+
+        assert result.x == 6.0
+        assert result.y == 8.0
+    }
+}
+
+test "C string arguments" {
+    provide { raylib.Raylib } {
+        assert raylib.Raylib.file_exists(c"") == false
+    }
+}
+
+test "native memory allocation" {
+    provide { raylib.RawMemory } {
+        let address = raylib.RawMemory.alloc(8)
+
+        assert address != 0
+
+        raylib.RawMemory.write_i32(address, 12345)
+
+        let result = raylib.RawMemory.read_i32(address)
+
+        raylib.RawMemory.free(address)
+
+        assert result == 12345
+    }
+}
+
+test "native structure size" {
+    provide { raylib.RawMemory } {
+        assert raylib.RawMemory.color_size() == 4
+        assert raylib.RawMemory.vector2_size() == 8
+        assert raylib.RawMemory.vector3_size() == 12
+        assert raylib.RawMemory.matrix_size() == 64
+    }
+}
