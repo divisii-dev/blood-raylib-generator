@@ -183,3 +183,37 @@ test "2D camera coordinate transformations" {
         assert restored.y == 60.0
     }
 }
+
+test "3D bounding box collisions" {
+    provide { raylib.Raylib } {
+        let a = raylib.BoundingBox {
+            min_x: 0.0,
+            min_y: 0.0,
+            min_z: 0.0,
+            max_x: 2.0,
+            max_y: 2.0,
+            max_z: 2.0
+        }
+
+        let b = raylib.BoundingBox {
+            min_x: 1.0,
+            min_y: 1.0,
+            min_z: 1.0,
+            max_x: 3.0,
+            max_y: 3.0,
+            max_z: 3.0
+        }
+
+        let c = raylib.BoundingBox {
+            min_x: 5.0,
+            min_y: 5.0,
+            min_z: 5.0,
+            max_x: 7.0,
+            max_y: 7.0,
+            max_z: 7.0
+        }
+
+        assert raylib.Raylib.check_collision_boxes(a, b)
+        assert !raylib.Raylib.check_collision_boxes(a, c)
+    }
+}

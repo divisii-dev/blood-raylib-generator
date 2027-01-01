@@ -6,7 +6,8 @@ Workspace {
         // example projects (also used for testing)
         "examples/basic_window",
         "examples/textures",
-        "examples/camera_2d"
+        "examples/camera_2d",
+        "examples/camera_3d"
     ]
 
     toolchain: "0.0.28"
