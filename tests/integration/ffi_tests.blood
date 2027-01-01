@@ -137,3 +137,49 @@ test "native image resource lifecycle" {
         assert height == 64
     }
 }
+
+test "2D camera coordinate transformations" {
+    provide { raylib.Raylib } {
+        let camera = raylib.Camera2D {
+            offset_x: 400.0,
+            offset_y: 300.0,
+            target_x: 100.0,
+            target_y: 50.0,
+            rotation: 0.0,
+            zoom: 2.0
+        }
+
+        let world = raylib.Vector2 {
+            x: 110.0,
+            y: 60.0
+        }
+
+        let screen = raylib.Vector2 {
+            x: 0.0,
+            y: 0.0
+        }
+
+        raylib.Raylib.get_world_to_screen2_d(
+            world,
+            camera,
+            mut screen
+        )
+
+        assert screen.x == 420.0
+        assert screen.y == 320.0
+
+        let restored = raylib.Vector2 {
+            x: 0.0,
+            y: 0.0
+        }
+
+        raylib.Raylib.get_screen_to_world2_d(
+            screen,
+            camera,
+            mut restored
+        )
+
+        assert restored.x == 110.0
+        assert restored.y == 60.0
+    }
+}

@@ -1,0 +1,92 @@
+namespace camera_2d
+
+pub fn main() {
+    provide { raylib.Raylib } {
+        raylib.Raylib.init_window(
+            800, 600, c"Blood Raylib - Camera2D"
+        )
+
+        raylib.Raylib.set_target_fps(60)
+
+        let background = raylib.Color {
+            r: 24, g: 24, b: 32, a: 255
+        }
+
+        let white = raylib.Color {
+            r: 240, g: 240, b: 240, a: 255
+        }
+
+        let red = raylib.Color {
+            r: 200, g: 40, b: 60, a: 255
+        }
+
+        let blue = raylib.Color {
+            r: 40, g: 100, b: 220, a: 255
+        }
+
+        let camera = raylib.Camera2D {
+            offset_x: 400.0,
+            offset_y: 300.0,
+            target_x: 0.0,
+            target_y: 0.0,
+            rotation: 0.0,
+            zoom: 1.0
+        }
+
+        while !raylib.Raylib.window_should_close() {
+            let mouse = raylib.Raylib.get_mouse_position()
+
+            camera.target_x = (mouse.x - 400.0) * 0.5
+            camera.target_y = (mouse.y - 300.0) * 0.5
+
+            let wheel = raylib.Raylib.get_mouse_wheel_move()
+
+            camera.zoom = camera.zoom + wheel * 0.1
+
+            if camera.zoom < 0.25 {
+                camera.zoom = 0.25
+            }
+
+            if camera.zoom > 4.0 {
+                camera.zoom = 4.0
+            }
+
+            raylib.Raylib.begin_drawing()
+            raylib.Raylib.clear_background(move background)
+
+            // World-space rendering.
+            raylib.Raylib.begin_mode2_d(camera)
+
+            raylib.Raylib.draw_rectangle(
+                -150, -50, 100, 100, move red
+            )
+
+            raylib.Raylib.draw_rectangle(
+                50, -50, 100, 100, move blue
+            )
+
+            raylib.Raylib.draw_circle(
+                0, 0, 10.0, move white
+            )
+
+            raylib.Raylib.end_mode2_d()
+
+            // Screen-space rendering.
+            raylib.Raylib.draw_text(
+                c"Camera2D Test",
+                20, 20, 32, move white
+            )
+
+            raylib.Raylib.draw_text(
+                c"Move mouse to pan; scroll to zoom",
+                20, 60, 20, move white
+            )
+
+            raylib.Raylib.draw_fps(20, 90)
+
+            raylib.Raylib.end_drawing()
+        }
+
+        raylib.Raylib.close_window()
+    }
+}

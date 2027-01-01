@@ -1,0 +1,15 @@
+Package {
+    name: "camera_2d"
+    version: "0.1.0"
+    entry: "camera_2d.main"
+
+    deps: [
+        Dep {
+            name: "raylib"
+            source: .Path {
+                path: "../../dist"
+            }
+            allow_ffi: true
+        }
+    ]
+}
