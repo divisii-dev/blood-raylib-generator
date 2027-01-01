@@ -1,0 +1,15 @@
+Package {
+    name: "audio"
+    version: "0.1.0"
+    entry: "audio.main"
+
+    deps: [
+        Dep {
+            name: "raylib"
+            source: .Path {
+                path: "../../dist"
+            }
+            allow_ffi: true
+        }
+    ]
+}

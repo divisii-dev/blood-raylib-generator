@@ -1,0 +1,115 @@
+namespace audio
+
+pub fn main() {
+    provide { raylib.Raylib } {
+        raylib.Raylib.init_window(
+            800, 600, c"Blood Raylib - Audio"
+        )
+
+        raylib.Raylib.init_audio_device()
+
+        if !raylib.Raylib.is_audio_device_ready() {
+            raylib.Raylib.close_window()
+            return
+        }
+
+        raylib.Raylib.set_target_fps(60)
+
+        let sound = raylib.Sound {
+            stream_buffer: 0,
+            stream_processor: 0,
+            stream_sample_rate: 0,
+            stream_sample_size: 0,
+            stream_channels: 0,
+            frame_count: 0
+        }
+
+        raylib.Raylib.load_sound(
+            c"examples/audio/tone.wav",
+            mut sound
+        )
+
+        if !raylib.Raylib.is_sound_valid(sound) {
+            raylib.Raylib.close_audio_device()
+            raylib.Raylib.close_window()
+            return
+        }
+
+        raylib.Raylib.set_sound_volume(sound, 0.5)
+
+        let background = raylib.Color {
+            r: 24, g: 24, b: 32, a: 255
+        }
+
+        let white = raylib.Color {
+            r: 240, g: 240, b: 240, a: 255
+        }
+
+        let red = raylib.Color {
+            r: 200, g: 40, b: 60, a: 255
+        }
+
+        let green = raylib.Color {
+            r: 40, g: 200, b: 100, a: 255
+        }
+
+        while !raylib.Raylib.window_should_close() {
+            // KEY_SPACE = 32
+            if raylib.Raylib.is_key_pressed(32) {
+                raylib.Raylib.play_sound(sound)
+            }
+
+            // KEY_S = 83
+            if raylib.Raylib.is_key_pressed(83) {
+                raylib.Raylib.stop_sound(sound)
+            }
+
+            let playing = raylib.Raylib.is_sound_playing(sound)
+
+            raylib.Raylib.begin_drawing()
+            raylib.Raylib.clear_background(move background)
+
+            raylib.Raylib.draw_text(
+                c"Audio Test",
+                20, 20, 32, move white
+            )
+
+            raylib.Raylib.draw_text(
+                c"SPACE - Play sound",
+                20, 70, 20, move white
+            )
+
+            raylib.Raylib.draw_text(
+                c"S - Stop sound",
+                20, 100, 20, move white
+            )
+
+            if playing {
+                raylib.Raylib.draw_circle(
+                    400, 300, 60.0, move green
+                )
+
+                raylib.Raylib.draw_text(
+                    c"Playing",
+                    360, 390, 20, move green
+                )
+            } else {
+                raylib.Raylib.draw_circle(
+                    400, 300, 60.0, move red
+                )
+
+                raylib.Raylib.draw_text(
+                    c"Stopped",
+                    360, 390, 20, move red
+                )
+            }
+
+            raylib.Raylib.end_drawing()
+        }
+
+        raylib.Raylib.stop_sound(sound)
+        raylib.Raylib.unload_sound(sound)
+        raylib.Raylib.close_audio_device()
+        raylib.Raylib.close_window()
+    }
+}

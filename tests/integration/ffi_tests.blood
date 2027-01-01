@@ -217,3 +217,38 @@ test "3D bounding box collisions" {
         assert !raylib.Raylib.check_collision_boxes(a, c)
     }
 }
+
+test "native wave resource lifecycle" {
+    provide { raylib.Raylib } {
+        let wave = raylib.Wave {
+            frame_count: 0,
+            sample_rate: 0,
+            sample_size: 0,
+            channels: 0,
+            data: 0
+        }
+
+        raylib.Raylib.load_wave(
+            c"examples/audio/tone.wav",
+            mut wave
+        )
+
+        let valid = raylib.Raylib.is_wave_valid(wave)
+        let has_data = wave.data != 0
+        let frames = wave.frame_count
+        let rate = wave.sample_rate
+        let size = wave.sample_size
+        let channels = wave.channels
+
+        if has_data {
+            raylib.Raylib.unload_wave(wave)
+        }
+
+        assert valid
+        assert has_data
+        assert frames == 44100
+        assert rate == 44100
+        assert size == 16
+        assert channels == 1
+    }
+}

@@ -7,7 +7,8 @@ Workspace {
         "examples/basic_window",
         "examples/textures",
         "examples/camera_2d",
-        "examples/camera_3d"
+        "examples/camera_3d",
+        "examples/audio"
     ]
 
     toolchain: "0.0.28"
