@@ -100,3 +100,40 @@ test "native structure size" {
         assert raylib.RawMemory.matrix_size() == 64
     }
 }
+
+test "native image resource lifecycle" {
+    provide { raylib.Raylib } {
+        let color = raylib.Color {
+            r: 255,
+            g: 0,
+            b: 0,
+            a: 255
+        }
+
+        let image = raylib.Image {
+            data: 0,
+            width: 0,
+            height: 0,
+            mipmaps: 0,
+            format: 0
+        }
+
+        raylib.Raylib.gen_image_color(
+            64, 64,
+            color,
+            mut image
+        )
+
+        let valid = raylib.Raylib.is_image_valid(image)
+        let has_data = image.data != 0
+        let width = image.width
+        let height = image.height
+
+        raylib.Raylib.unload_image(image)
+
+        assert valid
+        assert has_data
+        assert width == 64
+        assert height == 64
+    }
+}

@@ -2,7 +2,10 @@ Workspace {
     members: [
         "dist",
         "tests/integration",
-        "examples/basic_window"
+
+        // example projects (also used for testing)
+        "examples/basic_window",
+        "examples/textures"
     ]
 
     toolchain: "0.0.28"
